@@ -1,0 +1,43 @@
+@model MySalesMvc.Web.Models.Customer
+@{ ViewData["Title"] = "Edit Customer"; }
+
+<h3>Edit Customer</h3>
+<hr />
+<form asp-action="Edit" method="post" class="row g-3">
+  <input type="hidden" asp-for="Id" />
+  <!-- same fields as Create -->
+  <div class="col-md-4">
+    <label asp-for="Code" class="form-label"></label>
+    <input asp-for="Code" class="form-control" />
+    <span asp-validation-for="Code" class="text-danger"></span>
+  </div>
+  <div class="col-md-8">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="Phone" class="form-label"></label>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+  </div>
+  <div class="col-12">
+    <label asp-for="Address" class="form-label"></label>
+    <input asp-for="Address" class="form-control" />
+    <span asp-validation-for="Address" class="text-danger"></span>
+  </div>
+  <div class="col-12 form-check">
+    <input class="form-check-input" asp-for="IsActive" />
+    <label class="form-check-label" asp-for="IsActive"></label>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

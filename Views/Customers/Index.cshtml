@@ -1,0 +1,36 @@
+@model IEnumerable<MySalesMvc.Web.Models.Customer>
+@{ ViewData["Title"] = "Customers"; }
+
+<h3 class="mb-3">Customers</h3>
+<p>
+    <a class="btn btn-primary" asp-action="Create">New Customer</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Active</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model ?? Enumerable.Empty<MySalesMvc.Web.Models.Customer>())
+    {
+        <tr>
+            <td>@c.Code</td>
+            <td>@c.Name</td>
+            <td>@c.Email</td>
+            <td>@c.Phone</td>
+            <td>@(c.IsActive ? "Yes" : "No")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

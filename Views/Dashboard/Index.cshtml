@@ -1,0 +1,79 @@
+@model MySalesMvc.Web.ViewModels.DashboardVm
+@{ ViewData["Title"] = "Dashboard"; }
+
+<h3 class="mb-3">Dashboard</h3>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card text-bg-primary h-100">
+      <div class="card-body">
+        <div class="fw-bold">TOTAL CUSTOMERS</div>
+        <div class="display-6">@Model.TotalCustomers</div>
+        <small>Active: @Model.ActiveCustomers</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success h-100">
+      <div class="card-body">
+        <div class="fw-bold">TOTAL ITEMS</div>
+        <div class="display-6">@Model.TotalItems</div>
+        <small>Active: @Model.ActiveItems</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-danger h-100">
+      <div class="card-body">
+        <div class="fw-bold">% ACTIVE CUSTOMERS</div>
+        <div class="display-6">
+          @(Model.TotalCustomers==0 ? 0 : (int)(100.0 * Model.ActiveCustomers/Model.TotalCustomers))%
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-dark h-100">
+      <div class="card-body">
+        <div class="fw-bold">% ACTIVE ITEMS</div>
+        <div class="display-6">
+          @(Model.TotalItems==0 ? 0 : (int)(100.0 * Model.ActiveItems/Model.TotalItems))%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header fw-bold">Last 15 Days Views</div>
+      <div class="card-body"><canvas id="lineChart"></canvas></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header fw-bold">Classification</div>
+      <div class="card-body"><canvas id="donutChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+@section Scripts{
+<script>
+const views = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Last15DaysViews));
+const labels = [...Array(views.length).keys()].map(i => `Day ${i+1}`);
+
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: { labels, datasets: [{ label: 'Views', data: views, tension: 0.3, fill: false }] },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: { labels: ['Approved','Pending','Rejected'], datasets: [{ data: [160, 20, 12] }] },
+  options: { cutout: '70%' }
+});
+</script>
+}

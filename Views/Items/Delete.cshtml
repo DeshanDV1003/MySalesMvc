@@ -1,0 +1,31 @@
+@model MySalesMvc.Web.Models.Item
+@{ ViewData["Title"] = "Delete Item"; }
+
+<h3>Delete Item</h3>
+<hr />
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Name</strong> (@Model.Code)?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Code</dt>
+    <dd class="col-sm-9">@Model.Code</dd>
+
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Cost Price</dt>
+    <dd class="col-sm-9">@Model.CostPrice</dd>
+
+    <dt class="col-sm-3">Sell Price</dt>
+    <dd class="col-sm-9">@Model.SellPrice</dd>
+
+    <dt class="col-sm-3">Active</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Yes" : "No")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

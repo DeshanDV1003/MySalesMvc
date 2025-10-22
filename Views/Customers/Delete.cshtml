@@ -1,0 +1,13 @@
+@model MySalesMvc.Web.Models.Customer
+@{ ViewData["Title"] = "Delete Customer"; }
+
+<h3>Delete Customer</h3>
+<hr />
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Name</strong> (@Model.Code)?
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
